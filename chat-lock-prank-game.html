@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چت قفل شد! | بازی شوخی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#38266b,#111027 65%);font-family:Tahoma,Arial,sans-serif;color:#fff}
+.card{width:min(100%,440px);background:#1b1835;border:1px solid #55458c;border-radius:24px;padding:24px;box-shadow:0 18px 60px #080617aa;text-align:center}
+.tag{color:#c6b6ff;font-size:12px;letter-spacing:2px}.lock{font-size:64px;margin:12px}.progress{height:8px;background:#393253;border-radius:20px;overflow:hidden;margin:18px 0}.bar{height:100%;width:0;background:#a78bfa;transition:width .3s}
+h1{font-size:28px;margin:8px 0}h2{font-size:21px;margin:12px 0}.muted{color:#c9c3df;line-height:1.9;font-size:14px}
+button{display:block;width:100%;padding:14px;margin:10px 0;border:1px solid #7565ad;border-radius:14px;background:#30284f;color:white;font-size:16px;cursor:pointer}
+button:hover{background:#493875}button.primary{background:#7654c8;border-color:#9678e8;font-weight:bold}
+.hidden{display:none}.notice{font-size:12px;color:#aaa2c8;margin-top:18px}
+.result{font-size:50px;margin:14px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tag">THE SECRET CHAT GAME</div>
+  <div class="lock" id="lock">🔒</div>
+  <h1>چت قفل شد!</h1>
+  <p class="muted" id="intro">برای باز کردن قفل نمایشی، سه مرحله‌ی بامزه رو رد کن. نگران نباش؛ این فقط یک بازیه و هیچ تغییری در شاد یا گوشی‌ات ایجاد نمی‌کنه.</p>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <section id="game">
+    <h2 id="question">مرحله اول: رمز مخفی چیه؟</h2>
+    <div id="choices">
+      <button onclick="next(0)">۱۲۳۴</button>
+      <button onclick="next(0)">۰۰۰۰</button>
+      <button onclick="next(0)">دوست من بهترینه 😎</button>
+    </div>
+  </section>
+  <section id="finish" class="hidden">
+    <div class="result">🤣🎉</div>
+    <h2>گول خوردی!</h2>
+    <p class="muted">چت اصلاً قفل نبود! این فقط یک شوخی دوستانه بود. حالا نوبت توئه یکی دیگه رو به چالش بکشی!</p>
+    <button class="primary" onclick="restart()">بازی دوباره</button>
+  </section>
+  <div class="notice">شوخی دوستانه • بدون قفل‌کردن واقعی چت</div>
+</main>
+<script>
+let stage=0;
+function render(){
+ const q=document.getElementById('question'), c=document.getElementById('choices');
+ document.getElementById('bar').style.width=(stage/3*100)+'%';
+ if(stage===0){q.textContent='مرحله اول: رمز مخفی چیه؟';c.innerHTML='<button onclick="next()">۱۲۳۴</button><button onclick="next()">۰۰۰۰</button><button onclick="next()">دوست من بهترینه 😎</button>'}
+ if(stage===1){q.textContent='مرحله دوم: اگر چتت قفل بشه چیکار می‌کنی؟';c.innerHTML='<button onclick="next()">کمک می‌خوام! 🥺</button><button onclick="next()">هکرت می‌کنم! 😂</button>'}
+ if(stage===2){q.textContent='مرحله آخر: آماده‌ای راز قفل رو بفهمی؟';c.innerHTML='<button class="primary" onclick="next()">بله! راز رو بگو 🔓</button>'}
+}
+function next(){stage++;if(stage>=3){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden');document.getElementById('bar').style.width='100%';document.getElementById('lock').textContent='🔓';document.getElementById('intro').textContent='مرحله‌ها رو با موفقیت تموم کردی!'}else render()}
+function restart(){stage=0;document.getElementById('game').classList.remove('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('lock').textContent='🔒';document.getElementById('intro').textContent='برای باز کردن قفل نمایشی، سه مرحله‌ی بامزه رو رد کن. نگران نباش؛ این فقط یک بازیه و هیچ تغییری در شاد یا گوشی‌ات ایجاد نمی‌کنه.';render()}
+render();
+</script>
+</body>
+</html>
